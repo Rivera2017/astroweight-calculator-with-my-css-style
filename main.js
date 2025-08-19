@@ -39,3 +39,22 @@ function handleClickEvent(e) {
 let button = document.getElementById("calculate-button")
 button.onclick = handleClickEvent//telling it to run the code on click
 
+
+let plutoCheckbox = document.getElementById("pluto-checkbox"); //geting the checkbox element from html
+
+function populateDropdown() {
+    dropdown.innerHTML = ''; // clear existing options
+
+    planets.forEach(function(planet) {//looping through each planet using .forEach
+     
+        if (plutoCheckbox.checked && planet[0] === 'Pluto') return;// if Pluto is checked skip adding it to the dropdown
+
+        let option = document.createElement('option');
+        option.value = planet[0];                      //adding the rest of the planets to the dropdown
+        option.textContent = planet[0];
+        dropdown.appendChild(option);
+    });
+}
+
+// Listen for checkbox changes and telling it to run the populateDropdown function
+plutoCheckbox.addEventListener('change', populateDropdown);
